@@ -1,0 +1,68 @@
+{
+  "name": "launchpad-replacement",
+  "version": "1.0.0",
+  "description": "A modern replacement for macOS Launchpad with enhanced features",
+  "author": "Launchpad Pro",
+  "main": "src/main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"npm run start-react\" \"wait-on http://localhost:3000 && electron .\"",
+    "start-react": "react-scripts start",
+    "build": "react-scripts build",
+    "build-electron": "npm run build && electron-builder",
+    "dist": "npm run build && electron-builder --publish=never",
+    "app": "npm run build && node start-app.js"
+  },
+  "build": {
+    "appId": "com.launchpad.replacement",
+    "productName": "Launchpad Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "src/main.js",
+      "src/preload.js",
+      "node_modules/**/*",
+      "!node_modules/.cache"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": "dmg",
+      "icon": "assets/icon.icns",
+      "identity": null
+    },
+    "extraMetadata": {
+      "main": "src/main.js"
+    },
+    "extraResources": []
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "framer-motion": "^10.16.0",
+    "fuse.js": "^7.0.0",
+    "react": "^18.2.0",
+    "react-beautiful-dnd": "^13.1.1",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.0",
+    "wait-on": "^7.0.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

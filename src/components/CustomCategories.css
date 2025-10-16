@@ -1,0 +1,222 @@
+.custom-categories {
+  margin-top: 20px;
+}
+
+.custom-categories-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.custom-categories-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.add-category-btn {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-category-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.add-category-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.category-item {
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.2s ease;
+}
+
+.category-item:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.category-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.category-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.category-name {
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.category-apps {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.category-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.category-actions button {
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edit-btn {
+  background: var(--primary-color);
+  color: white;
+}
+
+.edit-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.remove-btn {
+  background: #ff4757;
+  color: white;
+}
+
+.remove-btn:hover:not(:disabled) {
+  background: #ff3742;
+}
+
+.save-btn {
+  background: #2ed573;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #26d467;
+}
+
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #5a6268;
+}
+
+.category-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.category-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-name-input,
+.category-apps-input {
+  background: var(--input-background);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.category-name-input:focus,
+.category-apps-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+}
+
+.category-apps-input {
+  font-size: 0.8rem;
+}
+
+.add-category-form {
+  border: 2px dashed var(--accent-color);
+  background: var(--accent-color-alpha);
+}
+
+.no-categories {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.no-categories p {
+  margin: 0;
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .custom-categories {
+  --card-background: rgba(255, 255, 255, 0.05);
+  --input-background: rgba(255, 255, 255, 0.1);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --accent-color-alpha: rgba(74, 144, 226, 0.1);
+}
+
+/* Light theme adjustments */
+[data-theme="light"] .custom-categories {
+  --card-background: rgba(0, 0, 0, 0.02);
+  --input-background: rgba(255, 255, 255, 0.8);
+  --border-color: rgba(0, 0, 0, 0.1);
+  --accent-color-alpha: rgba(74, 144, 226, 0.05);
+}
+
+/* Scrollbar styling */
+.categories-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.categories-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.categories-list::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.categories-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}

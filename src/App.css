@@ -1,0 +1,256 @@
+/* CSS Variables for theming */
+:root {
+  --primary-bg: rgba(30, 30, 30, 0.95);
+  --secondary-bg: rgba(50, 50, 50, 0.8);
+  --accent-color: #007AFF;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --hover-bg: rgba(255, 255, 255, 0.1);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --blur: blur(20px);
+}
+
+.app.light {
+  --primary-bg: rgba(255, 255, 255, 0.95);
+  --secondary-bg: rgba(240, 240, 240, 0.8);
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --hover-bg: rgba(0, 0, 0, 0.05);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  background: var(--primary-bg);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.header .search-bar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  order: -1;
+}
+
+.settings-btn {
+  background: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 16px;
+}
+
+.settings-btn:hover {
+  background: var(--hover-bg);
+  transform: translateY(-1px);
+}
+
+/* Content */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100vh - 140px); /* Ensure scrollable height */
+  padding-right: 10px; /* Space for scrollbar */
+}
+
+.content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: var(--text-primary);
+  gap: 20px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top: 3px solid var(--accent-color);
+  border-radius: 50%;
+}
+
+/* No Results */
+.no-results {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+/* Grid Size Variants */
+.app[data-grid-size="compact"] {
+  --app-size: 45px;
+  --app-gap: 8px;
+  --font-size: 10px;
+}
+
+.app[data-grid-size="small"] {
+  --app-size: 60px;
+  --app-gap: 15px;
+  --font-size: 11px;
+}
+
+.app[data-grid-size="medium"] {
+  --app-size: 80px;
+  --app-gap: 20px;
+  --font-size: 12px;
+}
+
+.app[data-grid-size="large"] {
+  --app-size: 100px;
+  --app-gap: 25px;
+  --font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 15px;
+    gap: 15px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  
+  .app[data-grid-size="compact"] {
+    --app-size: 40px;
+    --app-gap: 6px;
+    --font-size: 9px;
+  }
+  
+  .app[data-grid-size="small"] {
+    --app-size: 50px;
+    --app-gap: 12px;
+    --font-size: 10px;
+  }
+  
+  .app[data-grid-size="medium"] {
+    --app-size: 65px;
+    --app-gap: 15px;
+    --font-size: 11px;
+  }
+  
+  .app[data-grid-size="large"] {
+    --app-size: 80px;
+    --app-gap: 18px;
+    --font-size: 12px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+button:focus,
+input:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
